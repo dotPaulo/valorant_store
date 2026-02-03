@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="valorant-setup">
+    <!-- Background Particles -->
+    <div class="particles">
+        <div class="particle cyan"></div>
+        <div class="particle red"></div>
+        <div class="particle purple"></div>
+    </div>
+
+    <div class="setup-container">
+        <div class="valorant-logo">
+            <div class="v-logo">
+                <span class="v-line v-top"></span>
+                <span class="v-line v-middle"></span>
+                <span class="v-line v-bottom"></span>
+            </div>
+            <h1>VALORANT</h1>
+            <div class="tagline">Skins Tracker</div>
+        </div>
+
+        <div class="auth-card">
+            <div class="card-glow"></div>
+            <div class="discord-badge">
+                <img src="{{ url_for('static', filename='images/discord-icon.svg') }}" 
+                    alt="Discord" class="discord-icon"
+                    width="24" height="20" loading="lazy">
+                <span>TAG DO DISCORD</span>
+            </div>
+
+            <form method="POST" class="auth-form">
+                <div class="input-wrapper">
+                    <div class="input-field">
+                        <input type="text" id="discord_user" name="discord_user" placeholder="USERNAME/ID" required>
+                        <div class="input-glow"></div>
+                    </div>
+                </div>
+                <button type="submit" class="valorant-btn">
+                    <span>INVENTARIO DE SKINS</span>
+                    <div class="btn-glow"></div>
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

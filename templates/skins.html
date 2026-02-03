@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+    <p class="user-info">Usuário: <strong>{{ discord_user }}</strong></p>
+    {% if daily_store_skins %}
+    <div class="store-alert">
+        🎉 {{ daily_store_skins|length }} skin(s) sua(s) na loja diária!
+    </div>
+    {% endif %}
+</div>
+
+<form method="POST" class="skins-form">
+    <input type="hidden" name="discord_id" value="{{ discord_id or '' }}">
+   
+    <div class="filters-container">
+        <!-- seus filtros aqui -->
+    </div>
+
+    <div class="skins-grid" id="skins-grid">
+        {% for skin in skins %}
+        <label class="skin-card {{ skin.rarity | lower | replace(' ', '-') }} skin-available"
+               data-name="{{ skin.name | lower }}"
+               data-rarity="{{ skin.rarity }}">
+            <input type="checkbox" name="skins" value="{{ skin.name }}"
+                   {% if skin.name in prefs %}checked{% endif %}>
+            <div class="skin-visual">
+                <img src="{{ skin.image }}" alt="{{ skin.name }}" loading="lazy">
+            </div>
+            <div class="skin-rarity-badge">{{ skin.rarity }}</div>
+        </label>
+        {% endfor %}
+    </div>
+
+    <button type="submit" class="btn-save">💾 Salvar ({{ prefs|length }})</button>
+</form>
+{% endblock %}

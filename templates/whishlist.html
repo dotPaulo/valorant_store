@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="card">
+    <h2>Selecione suas skins desejadas</h2>
+
+    <form method="POST">
+        <div class="grid">
+            {% for item in store['offers'] %}
+            <label class="skin-card">
+                <input type="checkbox" name="skins" value="{{ item['name'] }}" 
+                    {% if item['name'] in prefs %} checked {% endif %}>
+                <img src="{{ item.get('image', url_for('static', filename='images/default.png')) }}" alt="{{ item['name'] }}">
+                <span>{{ item['name'] }}</span>
+            </label>
+            {% endfor %}
+        </div>
+        <button type="submit">Salvar Skins</button>
+    </form>
+</div>
+{% endblock %}

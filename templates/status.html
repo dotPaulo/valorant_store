@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="status-container">
+    <h2>📊 Status das Notificações</h2>
+    {% if notifications %}
+    <div class="notifications-list">
+        {% for notif in notifications %}
+        <div class="notif-item">{{ notif }}</div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <p>Nenhuma notificação ainda.</p>
+        <p>Configure suas skins favoritas!</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
